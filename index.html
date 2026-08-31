@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemas de Calidad Educativa en Colombia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sac: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', dark: '#1e3a8a' },
+                        isce: { 50: '#ecfdf5', 100: '#d1fae5', 500: '#10b981', 600: '#059669', 700: '#047857', dark: '#065f46' },
+                        ntc: { 50: '#f8fafc', 100: '#f1f5f9', 500: '#64748b', 600: '#475569', 700: '#334155', dark: '#1e293b' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom smooth scrolling & animations */
+        html { scroll-behavior: smooth; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="h-full bg-slate-100 text-slate-800 font-sans antialiased overflow-x-hidden flex flex-col min-h-screen">
+
+    <!-- Header Principal -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-xl border-b border-blue-900/50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-3 bg-blue-600/30 rounded-2xl border border-blue-400/30 text-blue-400 shadow-inner">
+                    <i class="fa-solid fa-graduation-cap text-2xl sm:text-3xl"></i>
+                </div>
+                <div>
+                    <span class="text-xs uppercase tracking-wider text-blue-400 font-semibold">Análisis Crítico Comparativo</span>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Sistemas de Calidad Educativa en Colombia</h1>
+                </div>
+            </div>
+            
+            <!-- Metadata & Interactive Controls -->
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="text-xs bg-slate-800/80 border border-slate-700 px-3 py-2 rounded-xl text-slate-300">
+                    <p class="font-medium text-white"><i class="fa-solid fa-user-pen mr-1 text-blue-400"></i> Yuliana Muñoz</p>
+                    <p class="text-[11px] text-slate-400">Maestría en Educación • Calidad, Equidad e Inclusión</p>
+                </div>
+                <button onclick="toggleViewMode()" id="viewModeBtn" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-lg shadow-blue-600/20 flex items-center gap-2">
+                    <i class="fa-solid fa-columns"></i> <span id="viewModeText">Vista Columnas</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner introductorio -->
+    <section class="max-w-7xl mx-auto px-4 pt-6 sm:px-6 lg:px-8 w-full">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center md:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
+                    <i class="fa-solid fa-circle-info"></i> Infografía Explicativa Dinámica- Let's see
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">Fundamentos, Indicadores, Ventajas, Limitaciones y Aplicabilidad</h2>
+                <p class="text-slate-600 text-sm max-w-3xl">
+                    Exploremos y comparemos de forma interactiva los tres sistemas de aseguramiento y gestión de la calidad educativa en Colombia: 
+                    <strong class="text-blue-600">SAC / SACES</strong>, <strong class="text-emerald-600">ISCE + Pruebas Saber</strong> y la <strong class="text-slate-700">NTC 5555</strong>.
+                </p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+                <a href="#reflexion" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-medium transition shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-amber-400"></i> Ver Reflexión Crítica
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal Dinámico -->
+    <main class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 w-full flex-grow space-y-8" id="mainContainer">
+
+        <!-- Selector de Sistemas Resumen (Filtros interactivos) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Tarjeta Resumen SAC -->
+            <div onclick="highlightSystem('sac')" id="card-sac" class="cursor-pointer bg-gradient-to-br from-blue-900 to-blue-950 text-white rounded-3xl p-6 shadow-lg border border-blue-700/50 hover:scale-[1.01] transition-all duration-300 relative overflow-hidden group">
+                <div class="absolute -right-6 -bottom-6 text-blue-800/30 text-9xl group-hover:scale-110 transition-transform duration-500 pointer-events-none">
+                    <i class="fa-solid fa-university"></i>
+                </div>
+                <div class="relative z-10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 bg-blue-500/30 border border-blue-400/30 rounded-full text-xs font-bold tracking-wide uppercase text-blue-200">Educación Superior</span>
+                        <i class="fa-solid fa-magnifying-glass text-blue-300 text-lg"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold">1. SAC / SACES</h3>
+                    <p class="text-xs text-blue-200 line-clamp-2">Decreto 1330 de 2019. Enfoque en transformación formativa, condiciones institucionales y de programa.</p>
+                    <div class="pt-2 flex items-center text-xs font-semibold text-blue-300 gap-1">
+                        <span>Filtrar o ver detalles</span> <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta Resumen ISCE -->
+            <div onclick="highlightSystem('isce')" id="card-isce" class="cursor-pointer bg-gradient-to-br from-emerald-900 to-emerald-950 text-white rounded-3xl p-6 shadow-lg border border-emerald-700/50 hover:scale-[1.01] transition-all duration-300 relative overflow-hidden group">
+                <div class="absolute -right-6 -bottom-6 text-emerald-800/30 text-9xl group-hover:scale-110 transition-transform duration-500 pointer-events-none">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="relative z-10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 bg-emerald-500/30 border border-emerald-400/30 rounded-full text-xs font-bold tracking-wide uppercase text-emerald-200">Preescolar, Básica y Media</span>
+                        <i class="fa-solid fa-bolt text-emerald-300 text-lg"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold">2. ISCE + Pruebas Saber</h3>
+                    <p class="text-xs text-emerald-200 line-clamp-2">Resultados de aprendizaje medibles, competencias en lenguaje/matemáticas y metas de mejoramiento.</p>
+                    <div class="pt-2 flex items-center text-xs font-semibold text-emerald-300 gap-1">
+                        <span>Filtrar o ver detalles</span> <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta Resumen NTC -->
+            <div onclick="highlightSystem('ntc')" id="card-ntc" class="cursor-pointer bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-3xl p-6 shadow-lg border border-slate-700/50 hover:scale-[1.01] transition-all duration-300 relative overflow-hidden group">
+                <div class="absolute -right-6 -bottom-6 text-slate-700/30 text-9xl group-hover:scale-110 transition-transform duration-500 pointer-events-none">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+                <div class="relative z-10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 bg-slate-700/50 border border-slate-600 rounded-full text-xs font-bold tracking-wide uppercase text-slate-300">Gestión y Procesos</span>
+                        <i class="fa-solid fa-certificate text-slate-300 text-lg"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold">3. NTC 5555</h3>
+                    <p class="text-xs text-slate-300 line-clamp-2">Calidad como capacidad de satisfacer requisitos mediante enfoque de procesos y mejora continua.</p>
+                    <div class="pt-2 flex items-center text-xs font-semibold text-slate-300 gap-1">
+                        <span>Filtrar o ver detalles</span> <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón para resetear filtros -->
+        <div id="resetFilterContainer" class="hidden flex items-center justify-between bg-amber-50 border border-amber-200 px-4 py-3 rounded-2xl text-amber-900 text-sm">
+            <span id="activeFilterText"><i class="fa-solid fa-filter mr-2"></i> Mostrando vista filtrada.</span>
+            <button onclick="resetFilters()" class="px-3 py-1 bg-amber-200 hover:bg-amber-300 text-amber-900 rounded-xl font-semibold text-xs transition">
+                Mostrar Todos los Sistemas
+            </button>
+        </div>
+
+        <!-- Categorías de Comparación -->
+        <div class="space-y-6" id="comparisonSections">
+
+            <!-- 1. CONCEPTO DE CALIDAD -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 transition-all hover:shadow-md system-row" data-sys-sac="true" data-sys-isce="true" data-sys-ntc="true">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg shadow-sm">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Categoría 01</span>
+                        <h3 class="text-lg font-extrabold text-slate-900">Concepto de Calidad</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- SAC -->
+                    <div class="p-5 rounded-2xl bg-blue-50/50 border border-blue-100/80 flex flex-col justify-between system-col-sac">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg">SAC / SACES</span>
+                                <span class="text-[11px] text-slate-500 font-medium">Decreto 1330 / 2019</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Conjunto de atributos articulados, interdependientes y dinámicos, construidos por la comunidad académica como referentes, que responden a demandas sociales, culturales y ambientales. Promueve la transformación permanente de las labores formativas, académicas, docentes, científicas, culturales y de extensión.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ISCE -->
+                    <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100/80 flex flex-col justify-between system-col-isce">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">ISCE + Saber</span>
+                                <span class="text-[11px] text-slate-500 font-medium">Básica y Media</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Calidad entendida principalmente a través de resultados de aprendizaje medibles (competencias en lenguaje y matemáticas), progreso institucional, eficiencia interna y ambiente escolar. Se enfoca en el logro de estándares y la mejora continua de los establecimientos educativos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- NTC -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between system-col-ntc">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700 bg-slate-200 px-2.5 py-1 rounded-lg">NTC 5555</span>
+                                <span class="text-[11px] text-slate-500 font-medium">Gestión de Procesos</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Calidad como capacidad de la institución para proporcionar de forma coherente servicios educativos que satisfagan los requisitos de estudiantes, familias, sector productivo y normatividad vigente, mediante un enfoque de procesos y mejora continua.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PRINCIPIOS FUNDAMENTALES -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 transition-all hover:shadow-md system-row" data-sys-sac="true" data-sys-isce="true" data-sys-ntc="true">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg shadow-sm">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Categoría 02</span>
+                        <h3 class="text-lg font-extrabold text-slate-900">Principios Fundamentales</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- SAC -->
+                    <div class="p-5 rounded-2xl bg-blue-50/50 border border-blue-100/80 flex flex-col justify-between system-col-sac">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg inline-block">SAC / SACES</span>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2.5 py-1 bg-white border border-blue-200 text-blue-800 text-xs rounded-lg font-medium">Equidad</span>
+                                <span class="px-2.5 py-1 bg-white border border-blue-200 text-blue-800 text-xs rounded-lg font-medium">Diversidad</span>
+                                <span class="px-2.5 py-1 bg-white border border-blue-200 text-blue-800 text-xs rounded-lg font-medium">Inclusión</span>
+                                <span class="px-2.5 py-1 bg-white border border-blue-200 text-blue-800 text-xs rounded-lg font-medium">Sostenibilidad</span>
+                                <span class="px-2.5 py-1 bg-white border border-blue-200 text-blue-800 text-xs rounded-lg font-medium">Autoevaluación</span>
+                                <span class="px-2.5 py-1 bg-white border border-blue-200 text-blue-800 text-xs rounded-lg font-medium">Autorregulación</span>
+                                <span class="px-2.5 py-1 bg-white border border-blue-200 text-blue-800 text-xs rounded-lg font-medium">Transparencia</span>
+                                <span class="px-2.5 py-1 bg-white border border-blue-200 text-blue-800 text-xs rounded-lg font-medium">Cultura de la evaluación</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ISCE -->
+                    <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100/80 flex flex-col justify-between system-col-isce">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg inline-block">ISCE + Saber</span>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2.5 py-1 bg-white border border-emerald-200 text-emerald-800 text-xs rounded-lg font-medium">Mejora continua</span>
+                                <span class="px-2.5 py-1 bg-white border border-emerald-200 text-emerald-800 text-xs rounded-lg font-medium">Rendición de cuentas</span>
+                                <span class="px-2.5 py-1 bg-white border border-emerald-200 text-emerald-800 text-xs rounded-lg font-medium">Equidad en acceso a información</span>
+                                <span class="px-2.5 py-1 bg-white border border-emerald-200 text-emerald-800 text-xs rounded-lg font-medium">Resultados de aprendizaje</span>
+                                <span class="px-2.5 py-1 bg-white border border-emerald-200 text-emerald-800 text-xs rounded-lg font-medium">Metas MMA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NTC -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between system-col-ntc">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-slate-700 bg-slate-200 px-2.5 py-1 rounded-lg inline-block">NTC 5555</span>
+                            <div class="flex flex-wrap gap-1.5 pt-2">
+                                <span class="px-2.5 py-1 bg-white border border-slate-200 text-slate-800 text-xs rounded-lg font-medium">Enfoque al cliente</span>
+                                <span class="px-2.5 py-1 bg-white border border-slate-200 text-slate-800 text-xs rounded-lg font-medium">Liderazgo</span>
+                                <span class="px-2.5 py-1 bg-white border border-slate-200 text-slate-800 text-xs rounded-lg font-medium">Participación del personal</span>
+                                <span class="px-2.5 py-1 bg-white border border-slate-200 text-slate-800 text-xs rounded-lg font-medium">Gestión por procesos</span>
+                                <span class="px-2.5 py-1 bg-white border border-slate-200 text-slate-800 text-xs rounded-lg font-medium">Decisiones basadas en evidencias</span>
+                                <span class="px-2.5 py-1 bg-white border border-slate-200 text-slate-800 text-xs rounded-lg font-medium">Relaciones beneficiosas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. INDICADORES DE EVALUACIÓN -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 transition-all hover:shadow-md system-row" data-sys-sac="true" data-sys-isce="true" data-sys-ntc="true">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg shadow-sm">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Categoría 03</span>
+                        <h3 class="text-lg font-extrabold text-slate-900">Principales Indicadores</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- SAC -->
+                    <div class="p-5 rounded-2xl bg-blue-50/50 border border-blue-100/80 flex flex-col justify-between system-col-sac">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg inline-block">SAC / SACES</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Condiciones institucionales y de programa: estructura administrativa, cultura de autoevaluación, bienestar, recursos, resultados de aprendizaje, egresados y relación con el sector externo. Evaluación por pares académicos y CONACES/CNA.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ISCE -->
+                    <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100/80 flex flex-col justify-between system-col-isce">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg inline-block">ISCE + Saber</span>
+                            <p class="text-sm text-slate-700 mb-2 font-medium">Cuatro componentes del ISCE (escala 1 a 10):</p>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-xl border border-emerald-100">
+                                    <span><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i> Desempeño</span>
+                                    <span class="font-bold text-emerald-700">40%</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-xl border border-emerald-100">
+                                    <span><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i> Progreso</span>
+                                    <span class="font-bold text-emerald-700">40%</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-xl border border-emerald-100">
+                                    <span><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i> Eficiencia</span>
+                                    <span class="font-bold text-emerald-700">10%</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-xl border border-emerald-100">
+                                    <span><i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i> Ambiente Escolar</span>
+                                    <span class="font-bold text-emerald-700">10%</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- NTC -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between system-col-ntc">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-slate-700 bg-slate-200 px-2.5 py-1 rounded-lg inline-block">NTC 5555</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Indicadores de procesos (académicos, administrativos y de gestión): satisfacción de clientes, logro de objetivos de calidad, tasas de promoción y deserción, desempeño docentes, eficacia de procesos y resultados de auditorías internas/externas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. VENTAJAS -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 transition-all hover:shadow-md system-row" data-sys-sac="true" data-sys-isce="true" data-sys-ntc="true">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg shadow-sm">
+                        <i class="fa-solid fa-thumbs-up"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Categoría 04</span>
+                        <h3 class="text-lg font-extrabold text-slate-900">Ventajas Principales</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- SAC -->
+                    <div class="p-5 rounded-2xl bg-blue-50/50 border border-blue-100/80 flex flex-col justify-between system-col-sac">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg inline-block">SAC / SACES</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Reconoce la diversidad institucional; promueve sistemas internos de aseguramiento; articula registro calificado obligatorio con acreditación de alta calidad voluntaria; prioriza resultados de aprendizaje.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ISCE -->
+                    <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100/80 flex flex-col justify-between system-col-isce">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg inline-block">ISCE + Saber</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Genera información comparable a nivel nacional; permite establecer metas realistas de mejora; es transparente y de acceso público; orienta planes de mejoramiento institucional efectivo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- NTC -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between system-col-ntc">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-slate-700 bg-slate-200 px-2.5 py-1 rounded-lg inline-block">NTC 5555</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Enfoque práctico y de gestión por procesos; fomenta cultura de mejora continua; aumenta la satisfacción de la comunidad educativa; es certificable y adaptable a diferentes tipos de instituciones.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. LIMITACIONES -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 transition-all hover:shadow-md system-row" data-sys-sac="true" data-sys-isce="true" data-sys-ntc="true">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-lg shadow-sm">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Categoría 05</span>
+                        <h3 class="text-lg font-extrabold text-slate-900">Limitaciones y Desafíos</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- SAC -->
+                    <div class="p-5 rounded-2xl bg-blue-50/50 border border-blue-100/80 flex flex-col justify-between system-col-sac">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg inline-block">SAC / SACES</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Puede ser burocrático y costoso para instituciones pequeñas; exceso de documentación; riesgo de enfocarse más en cumplimiento formal que en transformación real de la práctica pedagógica.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ISCE -->
+                    <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100/80 flex flex-col justify-between system-col-isce">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg inline-block">ISCE + Saber</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Enfoque excesivo en resultados estandarizados (lenguaje y matemáticas); puede generar presión por “enseñar para la prueba”; poco visibiliza factores contextuales, socioemocionales o de inclusión.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- NTC -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between system-col-ntc">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-slate-700 bg-slate-200 px-2.5 py-1 rounded-lg inline-block">NTC 5555</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Originalmente diseñada más para formación para el trabajo; requiere recursos y capacitación para su implementación; puede volverse formalista si no se articula con el PEI.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. APLICABILIDAD EN COLOMBIA -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 transition-all hover:shadow-md system-row" data-sys-sac="true" data-sys-isce="true" data-sys-ntc="true">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-lg shadow-sm">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Categoría 06</span>
+                        <h3 class="text-lg font-extrabold text-slate-900">Aplicabilidad en el Contexto Colombiano</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- SAC -->
+                    <div class="p-5 rounded-2xl bg-blue-50/50 border border-blue-100/80 flex flex-col justify-between system-col-sac">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-lg inline-block">SAC / SACES</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Alta aplicabilidad en Educación Superior. Marco oficial vigente. Fortalece la autonomía universitaria y autoevaluación, aunque necesita mayor acompañamiento a instituciones regionales y de menor tamaño.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ISCE -->
+                    <div class="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100/80 flex flex-col justify-between system-col-isce">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg inline-block">ISCE + Saber</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Muy alta aplicabilidad en Preescolar, Básica y Media. Herramienta principal del MEN para medir calidad. Útil para toma de decisiones territoriales, aunque requiere complementarse con enfoques integrales.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- NTC -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between system-col-ntc">
+                        <div class="space-y-3">
+                            <span class="text-xs font-bold text-slate-700 bg-slate-200 px-2.5 py-1 rounded-lg inline-block">NTC 5555</span>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Aplicabilidad media-alta, especialmente en instituciones que buscan certificación de gestión. Útil como herramienta de gestión institucional, requiriendo mayor articulación con referentes del MEN (Guía 34).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Reflexión Crítica Final -->
+        <section id="reflexion" class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-8 shadow-xl border border-blue-900/50 relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl text-blue-400 pointer-events-none">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <div class="relative z-10 space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-amber-500/20 rounded-xl border border-amber-400/30 text-amber-400">
+                        <i class="fa-solid fa-brain text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-amber-400 font-bold">Análisis Crítico Obligatorio</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white">Reflexión Crítica sobre los Sistemas de Calidad</h3>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 text-slate-200 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Los tres sistemas aportan elementos valiosos, pero <strong class="text-white">ninguno es suficiente por sí solo</strong>. El SAC avanza hacia una visión más contextual y centrada en el estudiante, el ISCE prioriza resultados medibles (con el riesgo de estandarización excesiva) y la NTC 5555 aporta herramientas de gestión estructuradas.
+                    </p>
+                    <p>
+                        En el contexto colombiano de alta diversidad cultural y desigualdad, se requiere una <strong class="text-amber-300">articulación más fuerte entre estos sistemas</strong>, que combine la medición de resultados con el reconocimiento de contextos, la inclusión y la formación integral. <span class="underline decoration-blue-400 decoration-2 font-medium">Ningún sistema de calidad puede ser efectivo si no se articula con políticas de equidad y pertinencia territorial.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <p class="text-sm font-bold text-white">• Sistemas Nacionales de Calidad Educativa</p>
+                <p class="text-xs text-slate-500 mt-1">Referencias: Decreto 1330 de 2019, Ministerio de Educación Nacional (MEN) – ISCE, Norma Técnica Colombiana NTC 5555.</p>
+            </div>
+            <div class="text-xs bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 text-slate-300">
+             <span class="text-blue-400 font-semibold">Maestría en Educación</span> • Curso Calidad, Equidad e Inclusión
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactive Logic -->
+    <script>
+        let currentFilter = 'all';
+        let isColumnView = false;
+
+        function highlightSystem(sysKey) {
+            const rows = document.querySelectorAll('.system-row');
+            
+            if (currentFilter === sysKey) {
+                resetFilters();
+                return;
+            }
+
+            currentFilter = sysKey;
+            
+            // Highlight active card
+            document.querySelectorAll('[id^="card-"]').forEach(c => {
+                c.classList.remove('ring-4', 'ring-blue-400', 'scale-[1.02]');
+                c.style.opacity = '0.4';
+            });
+            document.getElementById('card-' + sysKey).style.opacity = '1';
+            document.getElementById('card-' + sysKey).classList.add('ring-4', 'ring-blue-400', 'scale-[1.02]');
+
+            // Show reset banner
+            const resetContainer = document.getElementById('resetFilterContainer');
+            const activeText = document.getElementById('activeFilterText');
+            resetContainer.classList.remove('hidden');
+            
+            let sysName = sysKey === 'sac' ? 'SAC / SACES (Educación Superior)' : (sysKey === 'isce' ? 'ISCE + Pruebas Saber' : 'NTC 5555 (Gestión)');
+            activeText.innerHTML = `<i class="fa-solid fa-filter mr-2 text-amber-600"></i> Filtrando vista para: <strong>${sysName}</strong>`;
+
+            // Adjust columns visibility inside rows
+            rows.forEach(row => {
+                const cols = row.querySelectorAll('.system-col-sac, .system-col-isce, .system-col-ntc');
+                cols.forEach(col => {
+                    if (col.classList.contains('system-col-' + sysKey)) {
+                        col.style.display = 'block';
+                        col.parentElement.classList.remove('md:grid-cols-3');
+                        col.parentElement.classList.add('grid-cols-1');
+                    } else {
+                        col.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        function resetFilters() {
+            currentFilter = 'all';
+            document.querySelectorAll('[id^="card-"]').forEach(c => {
+                c.style.opacity = '1';
+                c.classList.remove('ring-4', 'ring-blue-400', 'scale-[1.02]');
+            });
+            document.getElementById('resetFilterContainer').classList.add('hidden');
+
+            const rows = document.querySelectorAll('.system-row');
+            rows.forEach(row => {
+                row.classList.remove('grid-cols-1');
+                row.classList.add('md:grid-cols-3');
+                const cols = row.querySelectorAll('.system-col-sac, .system-col-isce, .system-col-ntc');
+                cols.forEach(col => {
+                    col.style.display = 'block';
+                });
+            });
+        }
+
+        function toggleViewMode() {
+            isColumnView = !isColumnView;
+            const btnText = document.getElementById('viewModeText');
+            const mainContainer = document.getElementById('mainContainer');
+            
+            if (isColumnView) {
+                btnText.innerText = "Vista Estándar";
+                // Scroll smoothly to top of comparison
+                document.getElementById('comparisonSections').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                btnText.innerText = "Vista Columnas";
+            }
+        }
+    </script>
+</body>
+</html>
